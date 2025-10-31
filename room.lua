@@ -53,57 +53,21 @@ function generateRooms()
         p1 = {Game.level.grid[1][1].x - offset[1]/2, Game.level.grid[1][1].y - offset[2]/2},
         p2 = {Game.level.grid[#Game.level.grid][#Game.level.grid[#Game.level.grid]].x + offset[1]/2, Game.level.grid[#Game.level.grid][#Game.level.grid[#Game.level.grid]].y + offset[2]/2}
     }
-
-    -- Shop layer
-    decideShop()
-    -- Boss layer
-    decideBoss()
-
-    -- Decides non-nil square at which to spawn player
     decideStart()
-    -- Rpeatedly cycles through adjacent rooms starting from the startpos to generate a possible path for the player
-    bfsSpecialRooms(Game.level.grid, Game.level.startRoom)
-
-    --Experimental
-    --createPaths(Game.level.startRoom)
-    --cullExcess()
+    
 
     --Printing/Debugging
+    
     printMap()
 end
 
 function decideShop()
-    local list = Game.level.sortedRooms.S
-    if #list == 0 then return end
-    local chosen = list[math.random(1, #list)]
-    Game.level.shopRoom = chosen
-    for i = 1, #list do
-        local index = list[i].index
-        if list[i] ~= chosen then
-            Game.level.grid[index[1]][index[2]] = nil
-        end
-    end
-end
-function decideShopNEW()
 
 end
 
 function decideBoss()
-    local list = Game.level.sortedRooms.B
-    if #list == 0 then return end
-    local chosen = list[math.random(1, #list)]
-    Game.level.bossRoom = chosen
-    for i = 1, #list do
-        local index = list[i].index
-        if list[i] ~= chosen then
-            Game.level.grid[index[1]][index[2]] = nil
-        end
-    end
-end
-function decideBossNEW()
-    
-end
 
+end
 function decideStart()
     local chosen
     local list = Game.level.sortedRooms.R
@@ -142,35 +106,8 @@ function bfsSpecialRooms(mt)
     end
 end
 function createPaths(start)
-    local boss = Game.level.bossRoom.index
-    local distBoss = {boss[1] - start[1], boss[2] - start[2]}
-    --row
-    for i = 1, distBoss[1] do
-        Game.level.grid[start[2]][i] = room:new("R", {start[2], i})
-        Game.level.grid[start[2]][i].genChecked = true
-        Game.level.grid[start[2]][i].isValid = true
-    end
-    --col
-    for i = 1, distBoss[2] do
-        Game.level.grid[i][start[1]] = room:new("R", {start[1], i})
-        Game.level.grid[i][start[1]].genChecked = true
-        Game.level.grid[i][start[1]].isValid = true
-    end
-
-    local shop = Game.level.shopRoom.index
-    local distShop = {boss[1] -start[1], shop[2] - start[2]}
-    --row
-    for i = 1, distShop[1] do
-        Game.level.grid[start[2]][i] = room:new("R", {start[2], i})
-        Game.level.grid[start[2]][i].genChecked = true
-        Game.level.grid[start[2]][i].isValid = true
-    end
-    --col
-    for i = 1, distShop[2] do
-        Game.level.grid[i][start[1]] = room:new("R", {start[1], i})
-        Game.level.grid[i][start[1]].genChecked = true
-        Game.level.grid[i][start[1]].isValid = true
-    end
+    --maxRooms
+    -- 
 end
 function cullExcess()
     for row, v in pairs(Game.level.grid) do
